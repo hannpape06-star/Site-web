@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paiement sécurisé AURA">
+  <title>Paiement — AURA</title>
+
+  <style>
+    :root {
+      --black: #0b0b0b;
+      --white: #ffffff;
+      --cream: #f7f5f0;
+      --gold: #c9a227;
+      --orange: #ff7900;
+      --wave: #1dc8ff;
+      --gray: #707070;
+      --border: #e4e4e4;
+      --success: #137333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    header {
+      height: 78px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 7%;
+    }
+
+    .logo {
+      color: var(--black);
+      font-family: Georgia, serif;
+      font-size: 30px;
+      letter-spacing: 7px;
+      font-weight: bold;
+    }
+
+    .secure {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .page {
+      width: min(1100px, 92%);
+      margin: 50px auto;
+    }
+
+    .back {
+      display: inline-block;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .back:hover {
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      margin-bottom: 35px;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 30px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px rgba(0,0,0,.04);
+    }
+
+    .card h2 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      margin-bottom: 25px;
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .payment-option {
+      background: var(--white);
+      border: 2px solid var(--border);
+      min-height: 100px;
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: .25s;
+      font-weight: bold;
+    }
+
+    .payment-option:hover,
+    .payment-option.active {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .payment-option img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .wave-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--wave);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    .orange-logo {
+      width: 48px;
+      height: 48px;
+      background: var(--orange);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .payment-instructions {
+      display: none;
+      background: #fafafa;
+      border-left: 4px solid var(--gold);
+      padding: 22px;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    .payment-instructions.visible {
+      display: block;
+    }
+
+    .payment-number {
+      display: block;
+      color: var(--gold);
+      font-size: 27px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .steps {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    form {
+      display: none;
+    }
+
+    form.visible {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      outline: none;
+      font: inherit;
+      background: var(--white);
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    input[type="file"] {
+      padding: 11px;
+      font-size: 13px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      cursor: pointer;
+      background: var(--black);
+      color: var(--white);
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      margin-top: 12px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .summary-line span:first-child {
+      color: var(--gray);
+    }
+
+    .total {
+      font-size: 21px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .success {
+      display: none;
+      margin-top: 25px;
+      background: #e8f5e9;
+      color: var(--success);
+      padding: 22px;
+      line-height: 1.6;
+      border-left: 4px solid var(--success);
+    }
+
+    .success.visible {
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        padding: 0 20px;
+      }
+
+      .secure {
+        display: none;
+      }
+
+      .page {
+        margin: 30px auto;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-methods {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">AURA</a>
+    <div class="secure">Paiement sécurisé</div>
+  </header>
+
+  <main class="page">
+    <a href="index.html" class="back">← Retour à la boutique</a>
+
+    <h1>Finaliser ma commande</h1>
+
+    <div class="checkout-layout">
+
+      <section class="card">
+        <h2>Choisissez votre moyen de paiement</h2>
+
+        <div class="payment-methods">
+          <button class="payment-option" data-method="Wave">
+            <span class="wave-logo">W</span>
+            <span>Wave</span>
+          </button>
+
+          <button class="payment-option" data-method="Orange Money">
+            <span class="orange-logo">O</span>
+            <span>Orange Money</span>
+          </button>
+        </div>
+
+        <div class="payment-instructions" id="paymentInstructions">
+          <strong id="methodName"></strong>
+
+          <p>
+            Envoyez le montant indiqué au numéro suivant depuis votre
+            application mobile.
+          </p>
+
+          <span class="payment-number">77 989 34 10</span>
+
+          <div class="steps">
+            1. Ouvrez votre application de paiement.<br>
+            2. Choisissez « Envoyer de l'argent ».<br>
+            3. Saisissez le numéro et le montant.<br>
+            4. Validez la transaction.<br>
+            5. Cliquez ensuite sur « J'ai payé ».
+          </div>
+
+          <button class="btn btn-gold" id="paidButton">
+            J'ai payé
+          </button>
+        </div>
+
+        <form id="paymentForm">
+          <h2>Confirmer votre paiement</h2>
+
+          <div class="form-group">
+            <label for="fullname">Nom complet *</label>
+            <input type="text" id="fullname" required placeholder="Ex : Amadou Ndiaye">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Numéro de téléphone *</label>
+            <input type="tel" id="phone" required placeholder="Ex : 77 000 00 00">
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Montant payé *</label>
+            <input type="number" id="amount" required min="1" placeholder="Ex : 98500">
+          </div>
+
+          <div class="form-group">
+            <label for="reference">Référence de transaction *</label>
+            <input type="text" id="reference" required placeholder="Ex : TXN123456789">
+          </div>
+
+          <div class="form-group">
+            <label for="receipt">Capture du reçu — facultatif</label>
+            <input type="file" id="receipt" accept="image/*,.pdf">
+          </div>
+
+          <button class="btn" type="submit">
+            Confirmer mon paiement
+          </button>
+
+          <div class="success" id="successMessage">
+            Merci pour votre commande. Votre paiement est en cours de
+            vérification. Votre commande sera confirmée après validation
+            du paiement.
+          </div>
+        </form>
+      </section>
+
+      <aside class="card">
+        <h2>Résumé de la commande</h2>
+
+        <div class="summary-line">
+          <span>Produit</span>
+          <strong id="productName">Commande AURA</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>Moyen de paiement</span>
+          <strong id="selectedMethod">Non sélectionné</strong>
+        </div>
+
+        <div class="summary-line total">
+          <span>Total</span>
+          <strong id="totalAmount">0 FCFA</strong>
+        </div>
+
+        <p class="notice">
+          Vos informations sont utilisées uniquement pour traiter votre
+          commande et vérifier votre paiement.
+        </p>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const product = params.get("produit") || "Commande AURA";
+    const amount = Number(params.get("montant")) || 0;
+
+    document.getElementById("productName").textContent = product;
+    document.getElementById("totalAmount").textContent =
+      amount.toLocaleString("fr-FR") + " FCFA";
+    document.getElementById("amount").value = amount || "";
+
+    const paymentOptions = document.querySelectorAll(".payment-option");
+    const instructions = document.getElementById("paymentInstructions");
+    const methodName = document.getElementById("methodName");
+    const selectedMethod = document.getElementById("selectedMethod");
+    const paidButton = document.getElementById("paidButton");
+    const paymentForm = document.getElementById("paymentForm");
+    const successMessage = document.getElementById("successMessage");
+
+    let chosenMethod = "";
+
+    paymentOptions.forEach(option => {
+      option.addEventListener("click", () => {
+        paymentOptions.forEach(item => item.classList.remove("active"));
+
+        option.classList.add("active");
+        chosenMethod = option.dataset.method;
+
+        methodName.textContent = "Paiement avec " + chosenMethod;
+        selectedMethod.textContent = chosenMethod;
+        instructions.classList.add("visible");
+      });
+    });
+
+    paidButton.addEventListener("click", () => {
+      paymentForm.classList.add("visible");
+      paymentForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    paymentForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!chosenMethod) {
+        alert("Veuillez choisir un moyen de paiement.");
+        return;
+      }
+
+      const order = {
+        produit: product,
+        montant: document.getElementById("amount").value,
+        nom: document.getElementById("fullname").value,
+        telephone: document.getElementById("phone").value,
+        reference: document.getElementById("reference").value,
+        moyenPaiement: chosenMethod,
+        date: new Date().toISOString()
+      };
+
+      localStorage.setItem(
+        "auraDerniereCommande",
+        JSON.stringify(order)
+      );
+
+      successMessage.classList.add("visible");
+      paymentForm.querySelector("button[type='submit']").disabled = true;
+      paymentForm.querySelector("button[type='submit']").textContent =
+        "Paiement envoyé";
+    });
+  </script>
+
+</body>
+</html>

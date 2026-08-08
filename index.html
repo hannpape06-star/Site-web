@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURA - Boutique de vêtements premium et élégants." />
+  <title>AURA — Fashion Premium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #0b0b0b;
+      --dark: #151515;
+      --white: #ffffff;
+      --cream: #f7f5f0;
+      --gold: #c9a227;
+      --muted: #777;
+      --border: #e7e4de;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .topbar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 31px;
+      letter-spacing: .15em;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    nav a {
+      transition: color .25s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 17px;
+      align-items: center;
+      font-size: 20px;
+    }
+
+    .header-actions button {
+      background: transparent;
+      font-size: 19px;
+    }
+
+    .cart-count {
+      background: var(--gold);
+      color: var(--white);
+      border-radius: 50%;
+      display: inline-flex;
+      width: 17px;
+      height: 17px;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      position: relative;
+      top: -11px;
+      left: -7px;
+    }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 80px 8%;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.13)),
+        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 580px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+    }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 90px);
+      line-height: .98;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: #e8e8e8;
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 450px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 27px;
+      background: var(--white);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    section {
+      padding: 90px 6%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .category {
+      height: 330px;
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 25px;
+      color: var(--white);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .category::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.72));
+    }
+
+    .category-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .category h3 {
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .category span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #ddd;
+    }
+
+    .cat-men {
+      background-image: url("https://images.unsplash.com/photo-1610652492500-ded49ceeb378?auto=format&fit=crop&w=700&q=80");
+    }
+
+    .cat-women {
+      background-image: url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80");
+    }
+
+    .cat-shoes {
+      background-image: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80");
+    }
+
+    .cat-accessories {
+      background-image: url("https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80");
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      position: relative;
+    }
+
+    .product-image {
+      height: 390px;
+      overflow: hidden;
+      background: var(--cream);
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .favorite {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      font-size: 18px;
+      z-index: 2;
+    }
+
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 10px;
+      padding: 7px 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .product-info {
+      padding-top: 16px;
+    }
+
+    .product-info h3 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .product-info p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      margin-right: 8px;
+      color: #aaa;
+    }
+
+    .features {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 35px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      color: var(--gold);
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .newsletter {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p {
+      color: #bbb;
+      margin-bottom: 27px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      max-width: 510px;
+      margin: auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 16px;
+      border: 0;
+      outline: 0;
+      font-family: inherit;
+    }
+
+    footer {
+      background: #111;
+      color: var(--white);
+      padding: 65px 6% 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    footer .logo {
+      margin-bottom: 17px;
+      display: block;
+    }
+
+    footer p, footer a {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    footer h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      margin-bottom: 17px;
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #2d2d2d;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      color: #777;
+      font-size: 12px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: white;
+      background: #25d366;
+      font-size: 26px;
+      z-index: 50;
+      box-shadow: 0 5px 20px rgba(0,0,0,.25);
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: min(390px, 100%);
+      height: 100vh;
+      background: var(--white);
+      z-index: 100;
+      box-shadow: -5px 0 25px rgba(0,0,0,.15);
+      padding: 28px;
+      transition: right .35s ease;
+    }
+
+    .cart-panel.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+    }
+
+    .cart-header h2 {
+      font-size: 27px;
+    }
+
+    .close-cart {
+      background: none;
+      font-size: 25px;
+    }
+
+    .cart-items {
+      min-height: 60vh;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .categories,
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        height: 70px;
+        padding: 0 20px;
+      }
+
+      .logo {
+        font-size: 25px;
+      }
+
+      .header-actions {
+        gap: 8px;
+      }
+
+      .hero {
+        min-height: 570px;
+        padding: 60px 25px;
+      }
+
+      section {
+        padding: 65px 20px;
+      }
+
+      .categories,
+      .products,
+      .features,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 430px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">Livraison offerte dès 100 € — Retours sous 30 jours</div>
+
+  <header>
+    <a href="#" class="logo">AURA</a>
+
+    <nav>
+      <a href="#boutique">Boutique</a>
+      <a href="#categories">Hommes</a>
+      <a href="#categories">Femmes</a>
+      <a href="#categories">Chaussures</a>
+      <a href="#categories">Accessoires</a>
+      <a href="#promotions">Promotions</a>
+    </nav>
+
+    <div class="header-actions">
+      <button aria-label="Rechercher">⌕</button>
+      <button aria-label="Mon compte">♙</button>
+      <button aria-label="Favoris">♡</button>
+      <button id="cartButton" aria-label="Panier">♧<span class="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Nouvelle collection 2026</div>
+        <h1>L'élégance<br>en mouvement.</h1>
+        <p>
+          Découvrez une sélection de pièces intemporelles conçues
+          pour révéler votre style avec confiance.
+        </p>
+        <a class="btn" href="#boutique">Découvrir la collection</a>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="section-heading">
+        <div class="eyebrow">Explorez AURA</div>
+        <h2>Nos catégories</h2>
+        <p>Des essentiels premium pour chaque moment de votre vie.</p>
+      </div>
+
+      <div class="categories">
+        <a class="category cat-men" href="#boutique">
+          <div class="category-content">
+            <h3>Hommes</h3>
+            <span>Découvrir la sélection →</span>
+          </div>
+        </a>
+
+        <a class="category cat-women" href="#boutique">
+          <div class="category-content">
+            <h3>Femmes</h3>
+            <span>Découvrir la sélection →</span>
+          </div>
+        </a>
+
+        <a class="category cat-shoes" href="#boutique">
+          <div class="category-content">
+            <h3>Chaussures</h3>
+            <span>Découvrir la sélection →</span>
+          </div>
+        </a>
+
+        <a class="category cat-accessories" href="#boutique">
+          <div class="category-content">
+            <h3>Accessoires</h3>
+            <span>Découvrir la sélection →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="boutique">
+      <div class="section-heading">
+        <div class="eyebrow">Sélection AURA</div>
+        <h2>Meilleures ventes</h2>
+        <p>Les pièces préférées de notre communauté.</p>
+      </div>
+
+      <div class="products">
+        <article class="product-card">
+          <div class="product-image">
+            <span class="tag">Best-seller</span>
+            <button class="favorite">♡</button>
+            <img src="https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=700&q=85" alt="Blazer noir premium">
+          </div>
+          <div class="product-info">
+            <h3>Blazer Signature Noir</h3>
+            <p>149,90 €</p>
+            <button class="btn btn-dark add-cart" data-product="Blazer Signature Noir">Ajouter au panier</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <button class="favorite">♡</button>
+            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" alt="Chemise blanche">
+          </div>
+          <div class="product-info">
+            <h3>Chemise Essential Blanche</h3>
+            <p>79,90 €</p>
+            <button class="btn btn-dark add-cart" data-product="Chemise Essential Blanche">Ajouter au panier</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="tag">Nouveau</span>
+            <button class="favorite">♡</button>
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="Robe noire élégante">
+          </div>
+          <div class="product-info">
+            <h3>Robe Aura Noire</h3>
+            <p>11000 CFA</p>
+            <button class="btn btn-dark add-cart" data-product="Robe Aura Noire">Ajouter au panier</button>
+          </div>
+        </article>
+
+        <article class="product-card" id="promotions">
+          <div class="product-image">
+            <span class="tag">-30%</span>
+            <button class="favorite">♡</button>
+            <img src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=700&q=85" alt="Veste beige">
+          </div>
+          <div class="product-info">
+            <h3>Veste Urban Beige</h3>
+            <p><span class="old-price">129,90 €</span>90,90 €</p>
+            <button class="btn btn-dark add-cart" data-product="Veste Urban Beige">Ajouter au panier</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <div class="feature-icon">✦</div>
+        <h3>Qualité premium</h3>
+        <p>Des matières soigneusement sélectionnées et des finitions durables.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">♧</div>
+        <h3>Paiement sécurisé</h3>
+        <p>Vos données sont protégées à chaque étape de votre commande.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">↗</div>
+        <h3>Livraison rapide</h3>
+        <p>Recevez vos pièces préférées rapidement partout en France.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">↩</div>
+        <h3>Retours faciles</h3>
+        <p>Vous disposez de 30 jours pour changer d'avis simplement.</p>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="eyebrow">Restez inspiré</div>
+      <h2>Rejoignez la communauté AURA</h2>
+      <p>Recevez nos nouveautés, conseils style et offres exclusives.</p>
+
+      <form class="newsletter-form" onsubmit="subscribe(event)">
+        <input type="email" placeholder="Votre adresse e-mail" required>
+        <button class="btn btn-gold">S'inscrire</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="logo">AURA</span>
+        <p>Une mode contemporaine, élégante et authentique.</p>
+        <p>Paris · France</p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <p><a href="#boutique">Boutique</a></p>
+        <p><a href="#categories">Catégories</a></p>
+        <p><a href="#promotions">Promotions</a></p>
+        <p><a href="#">À propos</a></p>
+      </div>
+
+      <div>
+        <h4>Assistance</h4>
+        <p><a href="#">Contact</a></p>
+        <p><a href="#">FAQ</a></p>
+        <p><a href="#">Suivre ma commande</a></p>
+        <p><a href="#">Retours & remboursements</a></p>
+      </div>
+
+      <div>
+        <h4>Informations</h4>
+        <p><a href="#">Conditions générales</a></p>
+        <p><a href="#">Confidentialité</a></p>
+        <p><a href="#">Livraison</a></p>
+        <p><a href="#">Instagram · TikTok</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 AURA. Tous droits réservés.</span>
+      <span>Made with elegance.</span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/" class="whatsapp" target="_blank" aria-label="Contacter AURA sur WhatsApp">◔</a>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Votre panier</h2>
+      <button class="close-cart" id="closeCart">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      Votre panier est vide.
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0,00 €</span>
+    </div>
+
+    <button class="btn btn-dark" style="width:100%" onclick="checkout()">
+      Passer au paiement
+    </button>
+  </aside>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    const cartPanel = document.getElementById("cartPanel");
+    const cartButton = document.getElementById("cartButton");
+    const closeCart = document.getElementById("closeCart");
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.querySelector(".cart-count");
+    const cartTotal = document.getElementById("cartTotal");
+
+    cartButton.addEventListener("click", () => {
+      cartPanel.classList.add("open");
+    });
+
+    closeCart.addEventListener("click", () => {
+      cartPanel.classList.remove("open");
+    });
+
+    document.querySelectorAll(".add-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const productName = button.dataset.product;
+        cart.push(productName);
+        total += 89.90;
+        updateCart();
+
+        cartPanel.classList.add("open");
+      });
+    });
+
+    function updateCart() {
+      cartCount.textContent = cart.length;
+
+      if (cart.length === 0) {
+        cartItems.textContent = "Votre panier est vide.";
+      } else {
+        cartItems.innerHTML = cart.map((product, index) => `
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:14px 0;color:#222">
+            <span>${product}</span>
+            <button onclick="removeItem(${index})" style="background:none;color:#999">×</button>
+          </div>
+        `).join("");
+      }
+
+      cartTotal.textContent = total.toFixed(2).replace(".", ",") + " €";
+
+      // Garde le panier synchronisé avec la page de paiement
+      try {
+        localStorage.setItem("aura_cart", JSON.stringify(cart));
+        localStorage.setItem("aura_total", total.toFixed(2));
+      } catch (e) {}
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      total -= 89.90;
+      updateCart();
+    }
+
+    function subscribe(event) {
+      event.preventDefault();
+      alert("Merci ! Vous êtes maintenant inscrit à la newsletter AURA.");
+      event.target.reset();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Votre panier est vide.");
+        return;
+      }
+
+      // Sauvegarde le panier puis redirige vers la page de paiement
+      try {
+        localStorage.setItem("aura_cart", JSON.stringify(cart));
+        localStorage.setItem("aura_total", total.toFixed(2));
+      } catch (e) {}
+
+      window.location.href = "paiement.html";
+    }
+  </script>
+</body>
+</html>
